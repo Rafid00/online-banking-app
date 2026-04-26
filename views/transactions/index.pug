@@ -1,0 +1,68 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    div
+      h1.mb-1 My Transactions
+      p.text-muted.mb-0 Search and filter your transaction records
+    a.btn.btn-secondary(href='/dashboard') Back to Dashboard
+
+  .card.shadow-sm.mb-4
+    .card-body
+      form(action='/transactions', method='GET')
+        .row
+          .col-md-6.col-lg-4.mb-3
+            label.form-label(for='search') Description or Reference
+            input.form-control(type='text', id='search', name='search', value=query.search, placeholder='Search text')
+          .col-md-6.col-lg-4.mb-3
+            label.form-label(for='account') Account Number
+            input.form-control(type='text', id='account', name='account', value=query.account, placeholder='Search account number')
+          .col-md-6.col-lg-4.mb-3
+            label.form-label(for='type') Transaction Type
+            select.form-select(id='type', name='type')
+              option(value='') All types
+              option(value='Credit', selected=query.type === 'Credit') Credit
+              option(value='Debit', selected=query.type === 'Debit') Debit
+              option(value='Transfer In', selected=query.type === 'Transfer In') Transfer In
+              option(value='Transfer Out', selected=query.type === 'Transfer Out') Transfer Out
+          .col-md-6.col-lg-3.mb-3
+            label.form-label(for='amount') Amount
+            input.form-control(type='number', id='amount', name='amount', step='0.01', min='0.01', value=query.amount, placeholder='Exact amount')
+          .col-md-6.col-lg-3.mb-3
+            label.form-label(for='startDate') Start Date
+            input.form-control(type='date', id='startDate', name='startDate', value=query.startDate)
+          .col-md-6.col-lg-3.mb-3
+            label.form-label(for='endDate') End Date
+            input.form-control(type='date', id='endDate', name='endDate', value=query.endDate)
+          .col-md-6.col-lg-3.mb-3.d-flex.align-items-end
+            .d-flex.gap-2.w-100
+              button.btn.btn-primary.w-100(type='submit') Search
+              a.btn.btn-outline-secondary.w-100(href='/transactions') Reset
+
+  .card.shadow-sm
+    .card-body
+      h4.card-title.mb-3 Results
+      if transactions.length
+        .table-responsive
+          table.table.table-bordered.table-striped.align-middle
+            thead
+              tr
+                th Account Number
+                th Type
+                th Amount
+                th Description
+                th Reference
+                th Related Account
+                th Date
+            tbody
+              each transaction in transactions
+                tr
+                  td= transaction.account ? transaction.account.accountNumber : '-'
+                  td= transaction.transactionType
+                  td $#{transaction.amount.toFixed(2)}
+                  td= transaction.description || '-'
+                  td= transaction.reference || '-'
+                  td= transaction.relatedAccount ? transaction.relatedAccount.accountNumber : '-'
+                  td= new Date(transaction.createdAt).toLocaleString()
+      else
+        p.mb-0.text-muted No matching transactions found.

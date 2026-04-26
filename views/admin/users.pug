@@ -1,0 +1,43 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    div
+      h1.mb-1 All Users
+      p.text-muted.mb-0 Admin view of all registered users
+    a.btn.btn-secondary(href="/admin") Back to Admin Panel
+
+  .card.shadow-sm
+    .card-body
+      if users.length
+        .table-responsive
+          table.table.table-bordered.table-striped.align-middle
+            thead
+              tr
+                th User ID
+                th Address
+                th Phone
+                th Admin
+                th Status
+                th Created
+                th Action
+            tbody
+              each user in users
+                tr
+                  td= user.userID
+                  td= user.address || "-"
+                  td= user.phone || "-"
+                  td= user.isAdmin ? "Yes" : "No"
+                  td= user.isActive ? "Active" : "Inactive"
+                  td= new Date(user.createdAt).toLocaleString()
+                  td
+                    form(
+                      action=`/admin/users/${user._id}/toggle-status`,
+                      method="POST"
+                    )
+                      if user.isActive
+                        button.btn.btn-warning.btn-sm(type="submit") Deactivate
+                      else
+                        button.btn.btn-success.btn-sm(type="submit") Activate
+      else
+        p.mb-0.text-muted No users found.

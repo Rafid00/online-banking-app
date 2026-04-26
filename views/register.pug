@@ -1,0 +1,36 @@
+extends layout
+
+block content
+  .row.justify-content-center
+    .col-md-6
+      .card.shadow-sm
+        .card-body
+          h2.mb-4 Register
+          form(action="/register", method="POST")
+            .mb-3
+              label.form-label(for="userID") User ID / Customer ID
+              input#userID.form-control(type="text", name="userID", required)
+            .mb-3
+              label.form-label(for="password") Password
+              input#password.form-control(
+                type="password",
+                name="password",
+                required
+              )
+            .mb-3
+              label.form-label(for="confirmPassword") Confirm Password
+              input#confirmPassword.form-control(
+                type="password",
+                name="confirmPassword",
+                required
+              )
+            .mb-3
+              label.form-label(for="address") Address
+              input#address.form-control(type="text", name="address")
+            .mb-3
+              label.form-label(for="phone") Phone Number
+              input#phone.form-control(type="text", name="phone")
+            button.btn.btn-primary(type="submit") Register
+          p.mt-3.mb-0
+            | Already have an account?
+            a.ms-1(href="/login") Login

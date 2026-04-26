@@ -1,0 +1,28 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    div
+      h1.mb-1 Admin Panel
+      p.text-muted.mb-0 Manage users, bank accounts, and transactions
+    a.btn.btn-secondary(href="/dashboard") Back to Dashboard
+
+  .row
+    .col-md-4.mb-4
+      .card.shadow-sm.h-100
+        .card-body.d-flex.flex-column
+          h4.card-title All Users
+          p.card-text View every user and activate or deactivate user accounts.
+          a.btn.btn-primary.mt-auto(href="/admin/users") Open Users
+    .col-md-4.mb-4
+      .card.shadow-sm.h-100
+        .card-body.d-flex.flex-column
+          h4.card-title All Bank Accounts
+          p.card-text View every bank account and activate or deactivate them.
+          a.btn.btn-primary.mt-auto(href="/admin/accounts") Open Accounts
+    .col-md-4.mb-4
+      .card.shadow-sm.h-100
+        .card-body.d-flex.flex-column
+          h4.card-title All Transactions
+          p.card-text View all transaction records across the system.
+          a.btn.btn-primary.mt-auto(href="/admin/transactions") Open Transactions

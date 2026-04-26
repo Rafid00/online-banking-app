@@ -1,0 +1,34 @@
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+  .container
+    a.navbar-brand(href="/") Online Banking
+    button.navbar-toggler(
+      type="button",
+      data-bs-toggle="collapse",
+      data-bs-target="#mainNavbar"
+    )
+      span.navbar-toggler-icon
+    #mainNavbar.collapse.navbar-collapse
+      ul.navbar-nav.me-auto.mb-2.mb-lg-0
+        li.nav-item
+          a.nav-link(href="/") Home
+
+      ul.navbar-nav.ms-auto
+        if currentUser
+          li.nav-item
+            span.nav-link.text-white Logged in as #{ currentUser.userID }
+          li.nav-item
+            a.nav-link(href="/dashboard") Dashboard
+          li.nav-item
+            a.nav-link(href="/transactions") Transactions
+          li.nav-item
+            a.nav-link(href="/profile") Profile
+          if currentUser.isAdmin
+            li.nav-item
+              a.nav-link(href="/admin") Admin
+          li.nav-item
+            a.nav-link(href="/logout") Logout
+        else
+          li.nav-item
+            a.nav-link(href="/register") Register
+          li.nav-item
+            a.nav-link(href="/login") Login

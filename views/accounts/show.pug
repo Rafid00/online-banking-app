@@ -1,0 +1,141 @@
+extends ../layout
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-4
+    div
+      h1.mb-1 Account Details
+      p.text-muted.mb-0 #{ account.accountType } account overview
+    a.btn.btn-secondary(href="/dashboard") Back to Dashboard
+
+  .row
+    .col-lg-4.mb-4
+      .card.shadow-sm.h-100
+        .card-body
+          h4.card-title.mb-3 Main Information
+          p.mb-2
+            strong Account Number:
+            | #{ account.accountNumber }
+          p.mb-2
+            strong Account Type:
+            | #{ account.accountType }
+          p.mb-2
+            strong Balance:
+            |
+            | $#{ account.balance.toFixed(2) }
+          p.mb-2
+            strong Status:
+            | #{ account.status }
+          p.mb-4
+            strong Created Date:
+            | #{ new Date(account.createdAt).toLocaleDateString() }
+
+          form(action=`/accounts/${account._id}/toggle-status`, method="POST")
+            if account.status === "Active"
+              button.btn.btn-warning(type="submit") Deactivate Account
+            else
+              button.btn.btn-success(type="submit") Activate Account
+
+    .col-lg-8
+      .row
+        .col-md-6.mb-4
+          .card.shadow-sm.h-100
+            .card-body
+              h4.card-title.mb-3 Credit / Debit
+              form(
+                action=`/accounts/${account._id}/transactions`,
+                method="POST"
+              )
+                .mb-3
+                  label.form-label(for="transactionType") Transaction Type
+                  select#transactionType.form-select(
+                    name="transactionType",
+                    required
+                  )
+                    option(value="") Select transaction type
+                    option(value="Credit") Credit
+                    option(value="Debit") Debit
+                .mb-3
+                  label.form-label(for="amount") Amount
+                  input#amount.form-control(
+                    type="number",
+                    name="amount",
+                    step="0.01",
+                    min="0.01",
+                    required
+                  )
+                .mb-3
+                  label.form-label(for="description") Description
+                  input#description.form-control(
+                    type="text",
+                    name="description"
+                  )
+                .mb-3
+                  label.form-label(for="reference") Reference
+                  input#reference.form-control(type="text", name="reference")
+                button.btn.btn-primary(type="submit") Submit Transaction
+
+        .col-md-6.mb-4
+          .card.shadow-sm.h-100
+            .card-body
+              h4.card-title.mb-3 Transfer Funds
+              if otherAccounts.length
+                form(action=`/accounts/${account._id}/transfer`, method="POST")
+                  .mb-3
+                    label.form-label(for="destinationAccountId") Transfer To
+                    select#destinationAccountId.form-select(
+                      name="destinationAccountId",
+                      required
+                    )
+                      option(value="") Select destination account
+                      each otherAccount in otherAccounts
+                        option(value=otherAccount._id)= `${otherAccount.accountType} - ${otherAccount.accountNumber}`
+                  .mb-3
+                    label.form-label(for="transferAmount") Amount
+                    input#transferAmount.form-control(
+                      type="number",
+                      name="amount",
+                      step="0.01",
+                      min="0.01",
+                      required
+                    )
+                  .mb-3
+                    label.form-label(for="transferDescription") Description
+                    input#transferDescription.form-control(
+                      type="text",
+                      name="description"
+                    )
+                  .mb-3
+                    label.form-label(for="transferReference") Reference
+                    input#transferReference.form-control(
+                      type="text",
+                      name="reference"
+                    )
+                  button.btn.btn-primary(type="submit") Transfer
+              else
+                p.mb-0.text-muted You need another bank account before you can transfer funds.
+
+  .card.shadow-sm.mt-2
+    .card-body
+      h4.card-title.mb-3 Transaction History
+      if transactions.length
+        .table-responsive
+          table.table.table-bordered.table-striped.align-middle
+            thead
+              tr
+                th Type
+                th Amount
+                th Description
+                th Reference
+                th Related Account
+                th Date
+            tbody
+              each transaction in transactions
+                tr
+                  td= transaction.transactionType
+                  td $#{ transaction.amount.toFixed(2) }
+                  td= transaction.description || "-"
+                  td= transaction.reference || "-"
+                  td= transaction.relatedAccount ? transaction.relatedAccount.accountNumber : "-"
+                  td= new Date(transaction.createdAt).toLocaleString()
+      else
+        p.mb-0.text-muted No transactions yet.

@@ -1,0 +1,36 @@
+extends layout
+
+block content
+  .row.justify-content-center
+    .col-lg-7
+      .d-flex.justify-content-between.align-items-center.mb-4
+        div
+          h1.mb-1 My Profile
+          p.text-muted.mb-0 Update your personal details
+        a.btn.btn-secondary(href="/dashboard") Back to Dashboard
+
+      .card.shadow-sm
+        .card-body
+          form(action="/profile", method="POST")
+            .mb-3
+              label.form-label(for="userID") User ID / Customer ID
+              input#userID.form-control(
+                type="text",
+                value=user.userID,
+                readonly
+              )
+            .mb-3
+              label.form-label(for="address") Address
+              input#address.form-control(
+                type="text",
+                name="address",
+                value=user.address
+              )
+            .mb-3
+              label.form-label(for="phone") Phone Number
+              input#phone.form-control(
+                type="text",
+                name="phone",
+                value=user.phone
+              )
+            button.btn.btn-primary(type="submit") Update Profile

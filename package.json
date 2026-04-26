@@ -1,0 +1,32 @@
+{
+   "name": "online-banking-assignment",
+   "version": "1.0.0",
+   "description": "",
+   "main": "index.js",
+   "scripts": {
+      "test": "echo \"Error: no test specified\" && exit 1",
+      "dev": "nodemon app.js",
+      "start": "node app.js"
+   },
+   "keywords": [],
+   "author": "",
+   "license": "ISC",
+   "type": "commonjs",
+   "dependencies": {
+      "bcrypt": "^6.0.0",
+      "connect-flash": "^0.1.1",
+      "dotenv": "^17.4.2",
+      "express": "^5.2.1",
+      "express-session": "^1.19.0",
+      "joi": "^18.1.2",
+      "mongoose": "^9.5.0",
+      "passport": "^0.7.0",
+      "passport-local": "^1.0.0",
+      "pug": "^3.0.4"
+   },
+   "devDependencies": {
+      "@prettier/plugin-pug": "^3.4.2",
+      "nodemon": "^3.1.14",
+      "prettier": "^3.8.3"
+   }
+}

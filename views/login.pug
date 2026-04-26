@@ -1,0 +1,23 @@
+extends layout
+
+block content
+  .row.justify-content-center
+    .col-md-6
+      .card.shadow-sm
+        .card-body
+          h2.mb-4 Login
+          form(action="/login", method="POST")
+            .mb-3
+              label.form-label(for="userID") User ID / Customer ID
+              input#userID.form-control(type="text", name="userID", required)
+            .mb-3
+              label.form-label(for="password") Password
+              input#password.form-control(
+                type="password",
+                name="password",
+                required
+              )
+            button.btn.btn-primary(type="submit") Login
+          p.mt-3.mb-0
+            | Do not have an account?
+            a.ms-1(href="/register") Register
